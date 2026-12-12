@@ -1,6 +1,6 @@
 window.RESTAURANT_CONFIG={
  "name": "My Restaurant",
- "whatsapp": "91999418372",
+ "whatsapp": "919990418372",
  "upi": "yourname@upi",
  "tables": 10,
  "pin": "",
