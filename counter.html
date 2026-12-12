@@ -16,7 +16,8 @@ function add(p){if(O.some(o=>o.id==p.u))return toast('Already added');const d=ym
 const items=p.i.map(([id,q])=>{const m=C.menu.find(x=>x.id==id)||{name:'Item '+id,price:0};return{n:m.name,p:m.price,q}});
 O.push({id:p.u,no,table:p.t,ts:p.s,items,note:p.n||'',served:0,paid:0});sv();$('day').value=d;draw();slip(p.u)}
 function fromHash(){const m=location.hash.match(/o=([\w-]+)/);if(m){try{add(dec(m[1]))}catch(e){toast('Bad link')}history.replaceState(0,'',location.pathname)}}
-$('imp').onclick=()=>{const m=$('paste').value.match(/o=([\w-]+)/);if(!m)return toast('No order link found');try{add(dec(m[1]));$('paste').value=''}catch(e){toast('Bad link')}};
+$('imp').onclick=()=>{const text=$('paste').value.trim();const m=text.match(/o=([\w-]+)/);if(m){try{add(dec(m[1]));$('paste').value=''}catch(e){toast('Bad link')}return}
+const tm=text.match(/TABLE\s+(\d+)/i);if(!tm)return toast('No valid order found');const table=+tm[1];const items=[];text.split(/\r?\n/).forEach(line=>{const qm=line.match(/^\s*(\d+)\s*[x×]\s*(.+?)\s*(?:-|–|—)/);if(!qm)return;const q=+qm[1],menuItem=C.menu.find(x=>x.name.toLowerCase()==qm[2].trim().toLowerCase());if(menuItem)items.push([menuItem.id,q])});if(!items.length)return toast('No items found');const nm=text.match(/(?:^|\n)Note:\s*(.+)$/i);const p={u:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:table,s:Date.now(),i:items,n:nm?nm[1].trim():''};add(p);$('paste').value='';};
 function draw(){const d=$('day').value,L=O.filter(o=>ymd(o.ts)==d).sort((a,b)=>b.ts-a.ts),P=L.filter(o=>o.paid),sold={};
 L.forEach(o=>o.items.forEach(i=>sold[i.n]=(sold[i.n]||0)+i.q));const best=Object.entries(sold).sort((a,b)=>b[1]-a[1])[0];
 $('st').innerHTML=`<div>Orders<b>${L.length}</b></div><div>Earned (paid)<b>${money(P.reduce((s,o)=>s+tot(o),0))}</b></div><div>Pending<b>${money(L.filter(o=>!o.paid).reduce((s,o)=>s+tot(o),0))}</b></div><div>Best seller<b style="font-size:16px">${best?esc(best[0])+' ×'+best[1]:'-'}</b></div>`;
